@@ -1,67 +1,73 @@
-# PYTHON CODE SNIPPETS
+<p align="center">
+  <img src="assets/banner.png" alt="python-code-snippets — 14 small, standalone Python tools" width="100%">
+</p>
 
-> |               |                                       |
-> | ------------- | ------------------------------------- |
-> | *author*      | [Mefamex](https://github.com/Mefamex) |
-> | *created*     | 2025-08-10                            |
-> | *last modify* | 2026-08-11 | Update: Readme |
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-blue.svg" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/tools-14-orange.svg" alt="14 tools">
+  <img src="https://img.shields.io/badge/deps-mostly%20stdlib-lightgrey.svg" alt="Mostly standard library">
+</p>
 
-<br><br>
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-Sistem yönetimi, otomasyon ve geliştirme süreçlerinde ihtiyaç duyduğum Python araçlarını ve betiklerini bir arada tutmak için oluşturduğum koleksiyon. <br>
-Bu repository büyük bir framework değil, pratik çözümler sunan bağımsız araçların derlemesidir.
+# python-code-snippets
 
-Her araç (script) kendi başına çalışır ve farklı sistem veya proje ihtiyaçlarına yanıt verir.
+**14 small, standalone Python tools I actually use** for file management, media conversion, networking and project setup.
 
-- **Bağımsız Araçlar:** Her betik tek başına çalışabilir, dışa bağımlılıkları minimumda tutulmuştur
-- **Standart Kütüphaneler:** Mümkün olduğunca Python standart kütüphaneleri kullanılmış, harici bağımlılık gerektirenler kendi içinde belirtilmiştir
-- **Pratik Çözümler:** İşletim sistemi otomasyonu, dosya/dizin yönetimi, veri işleme ve sunucu süreçlerini hızlandırır
-- **Kolay Entegrasyon:** Doğrudan projenize, sunucunuza veya yerel ortamınıza kopyalayıp çalıştırabilirsiniz
+This isn't a framework. Every tool lives in its own folder and runs alone, so you can copy just the one you need. Most of them only use the Python standard library. The ones that need more say so in the table below.
 
-<br><br>
+## Quick start
 
-<h2 align="center" id="İçindekiler">İÇİNDEKİLER</h2>
+```bash
+git clone https://github.com/Mefamex/python-code-snippets.git
+cd python-code-snippets/netsweep      # pick any tool folder
+python main.py --help
+```
 
-### [check_file_dependencies](check_file_dependencies/)
-- Python modüllerinin bağımlılıklarını otomatik olarak kontrol eden, eksik olanları tespit edip yükleyen ve sürüm uyumluluğunu yöneten yardımcı sınıf.
+## The toolbox
 
-### [convert_to_wav](convert_to_wav/)
-- Belirtilen dizindeki tüm ses dosyalarını `ffmpeg` aracılığıyla toplu olarak standart (44100Hz, 16-bit, Mono) WAV formatına dönüştüren otomasyon aracı.
+### 📁 Files & directories
+| Tool | What it does | Needs |
+| --- | --- | --- |
+| [directory_explorer](directory_explorer/) | Walks a directory tree, calculates sizes and exports the result as JSON and TXT | stdlib |
+| [file_analyzer.py](file_analyzer.py) | Scans a folder recursively and prints a table of file types, counts and sizes | stdlib |
+| [web_FileTreeCreator](web_FileTreeCreator/) | Builds a JSON file tree (size, date, full URL) for a website or docs folder | stdlib |
+| [web_LinkTreeCreator](web_LinkTreeCreator/) | Scans `.html` files and builds a JSON link tree for site navigation | stdlib |
 
-### [directory_explorer](directory_explorer/)
-- Dizin yapılarını esnek bir şekilde görselleştiren, özyinelemeli tarama ile boyut hesaplamaları yapan ve sonuçları JSON ile TXT formatında dışa aktaran araç.
+### 🎞️ Media
+| Tool | What it does | Needs |
+| --- | --- | --- |
+| [convert_to_wav](convert_to_wav/) | Batch-converts every audio file in a folder to 44.1 kHz / 16-bit / mono WAV | `ffmpeg` |
+| [image-converter](image-converter/) | Resizes and compresses images to Instagram's size and quality limits (RAW and HEIC too) | `Pillow` |
+| [image_metadata_modify](image_metadata_modify/) | Reads, edits and reports EXIF metadata of photos | `Pillow`, `piexif` |
+| [m3u8_video_downloader](m3u8_video_downloader/) | Downloads an `.m3u8` stream and saves it as `.mp4` | `ffmpeg`, `requests` |
 
-### [file_analyzer.py](file_analyzer.py)
-- Bir dizin yolundaki dosya ve dizinleri detaylıca analiz eden, dosya boyutları, oluşturulma tarihleri ve hiyerarşi gibi bilgileri raporlayan kapsamlı dizin görselleştiricisi.
+### 🌐 Network
+| Tool | What it does | Needs |
+| --- | --- | --- |
+| [netsweep](netsweep/) | Keeps finding live hosts on your LAN and scans their ports in parallel. Linux & Windows, JSON/CSV output | stdlib (optional `nmap`) |
+| [localHost-server](localHost-server/) | Serves the current folder over HTTP and picks the first free port for you | stdlib |
 
-### [image-converter](image-converter/)
-- Görselleri Instagram boyut ve kalite standartlarına uygun hale getirmek üzere optimize eden (dönüştürme, sıkıştırma) görsel işleme betiği.
+### 🛠️ Dev & project setup
+| Tool | What it does | Needs |
+| --- | --- | --- |
+| [check_file_dependencies](check_file_dependencies/) | Checks a module's dependencies, installs missing ones and validates versions | `packaging` |
+| [pip_update_install_necessary](pip_update_install_necessary/) | Upgrades all pip packages in one go and backs up the installed list | `pip` |
+| [python_project_structuring](python_project_structuring/) | Creates a ready-to-use folder layout for a new Python project | stdlib |
+| [multiThread](multiThread/) | A small thread-safe thread pool you can import into your own scripts | stdlib |
 
-### [image_metadata_modify](image_metadata_modify/)
-- Fotoğraf ve görsellerin EXIF/metadata verilerini okumak, düzenlemek ve raporlamak için geliştirilmiş veri aracı.
+Most folders have their own README with usage and examples. Those READMEs are in Turkish for now. English versions are on the way, and PRs are welcome.
 
-### [localHost-server](localHost-server/)
-- Belirli bir portu veya ilk boş portu otomatik bularak bulunulan dizini hızlıca yerel ağda yayınlayan, bağımsız ve pratik bir HTTP statik dosya sunucusu.
+## Responsible use
 
-### [m3u8_video_downloader](m3u8_video_downloader/)
-- `ffmpeg` altyapısını kullanarak `.m3u8` uzantılı yayın veya video bağlantılarını indirip doğrudan `.mp4` video formatına dönüştüren indirme betiği.
+- **netsweep** is a port scanner. Only scan networks you own or have permission to test.
+- **m3u8_video_downloader** is meant for content you have the right to download.
 
-### [multiThread](multiThread/)
-- Verimli paralel görev yürütümü sağlamak amacıyla oluşturulmuş, thread-safe (iş parçacığı güvenli) profesyonel iş parçacığı havuzu (thread pool) implementasyonu.
+## Contributing
 
-### [netsweep](netsweep/)
-- Yerel ağdaki canlı IP'leri sürekli keşfedip güncelleyen ve bulduğu makinelerin portlarını paralel olarak tarayan, kendi kendine yeten (standart kütüphane) ağ tarama aracı; Linux ve Windows'ta çalışır, isteğe bağlı nmap motoru destekler.
+Found a bug, or have a small tool that fits here? Open an [issue](https://github.com/Mefamex/python-code-snippets/issues) or send a PR. Keep tools standalone, one folder per tool, with a short README.
 
-### [pip_update_install_necessary](pip_update_install_necessary/)
-- Kurulu olan tüm pip paketlerini tek seferde güncelleyen ve kurulu paket listelerini bir metin dosyasına (TXT) yedekleyen pratik güncelleme aracı.
+## License
 
-### [python_project_structuring/](python_project_structuring/)
-- Modern Python uygulamaları için gerekli olan gelişmiş klasör ve dosya yapısını otomatik olarak inşa ederek projeyi daha iyi organize etmenizi sağlayan yapılandırıcı.
-
-### [web_FileTreeCreator](web_FileTreeCreator/)
-- Web sitesi veya dosya sistemi dokümantasyonu için alt dizin ve dosyaları tarayarak boyut, tarih, tam URL gibi verilerle birlikte JSON ağacı (file tree) oluşturan araç.
-
-### [web_LinkTreeCreator](web_LinkTreeCreator/)
-- Web sitesi gezintisini kolaylaştırmak amacıyla `.html` dosyalarını tarayıp dizin hiyerarşisini analiz ederek bir JSON link ağacı (link tree) inşa eden gezinti aracı.
-
-<br><hr><br>
+[MIT](LICENSE) © 2025-2026 [Mefamex](https://github.com/Mefamex)
